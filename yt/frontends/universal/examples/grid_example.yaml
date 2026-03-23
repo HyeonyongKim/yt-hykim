@@ -1,0 +1,75 @@
+# Universal Frontend Configuration - Grid Example
+#
+# This config describes a simple uniform grid HDF5 dataset.
+# Place this file next to your HDF5 data file with the same base name
+# (e.g., data.hdf5 -> data.yaml) and yt.load() will detect it automatically.
+
+geometry_type: grid          # grid | particle | octree | unstructured
+geometry: cartesian          # cartesian | cylindrical | spherical | polar
+
+domain:
+  left_edge: [0.0, 0.0, 0.0]
+  right_edge: [1.0, 1.0, 1.0]
+  dimensions: [128, 128, 128]
+  periodicity: [true, true, true]
+
+time:
+  current_time: 0.0
+  # path: "/Header/Time"     # Uncomment to read from HDF5 attribute
+
+# Omit cosmology section entirely for non-cosmological simulations
+# cosmology:
+#   current_redshift: 0.0
+#   omega_lambda: 0.7
+#   omega_matter: 0.3
+#   hubble_constant: 0.7
+
+units:
+  length: [1.0, "cm"]
+  mass: [1.0, "g"]
+  time: [1.0, "s"]
+  # velocity: [1.0, "cm/s"]     # optional
+  # magnetic: [1.0, "gauss"]     # optional
+  unit_system: "cgs"             # cgs | mks | code
+
+# Describe where grid data lives in the HDF5 file
+grids:
+  data_path: "/data"             # HDF5 group containing field datasets
+
+# Field definitions
+fields:
+  fluid:
+    - name: "Density"
+      path: "/data/Density"      # Full HDF5 dataset path
+      units: "g/cm**3"
+      aliases: ["density", "rho"]
+      display_name: "Density"
+
+    - name: "Temperature"
+      path: "/data/Temperature"
+      units: "K"
+      aliases: ["temperature"]
+      display_name: "Temperature"
+
+    - name: "Pressure"
+      path: "/data/Pressure"
+      units: "dyne/cm**2"
+      aliases: ["pressure"]
+
+    - name: "x-velocity"
+      path: "/data/VelocityX"
+      units: "cm/s"
+
+    - name: "y-velocity"
+      path: "/data/VelocityY"
+      units: "cm/s"
+
+    - name: "z-velocity"
+      path: "/data/VelocityZ"
+      units: "cm/s"
+
+  particle: []
+
+# Optional: where to find metadata in the HDF5 file
+metadata:
+  header_path: "/Header"

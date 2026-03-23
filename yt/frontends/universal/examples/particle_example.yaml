@@ -1,0 +1,118 @@
+# Universal Frontend Configuration - Particle (SPH) Example
+#
+# This config describes a Gadget-like particle HDF5 dataset.
+# Adapt the paths and particle types to match your simulation output.
+
+geometry_type: particle
+geometry: cartesian
+
+domain:
+  left_edge: [0.0, 0.0, 0.0]
+  right_edge: [100.0, 100.0, 100.0]
+  dimensions: [1, 1, 1]          # Not used for particles, but required
+  periodicity: [true, true, true]
+
+time:
+  path: "/Header/Time"           # Read simulation time from HDF5
+
+cosmology:
+  current_redshift: 0.0
+  omega_lambda: 0.7
+  omega_matter: 0.3
+  hubble_constant: 0.7
+
+units:
+  length: [3.085678e21, "cm"]    # 1 kpc in cm
+  mass: [1.989e43, "g"]          # 1e10 Msun in g
+  time: [3.085678e16, "s"]       # kpc / (km/s) in s
+  unit_system: "cgs"
+
+# Define particle types and their HDF5 group paths
+particles:
+  types:
+    Gas:
+      path: "/PartType0"
+      is_sph: true               # Enable SPH smoothing kernel
+    Halo:
+      path: "/PartType1"
+    Disk:
+      path: "/PartType2"
+    Bulge:
+      path: "/PartType3"
+    Stars:
+      path: "/PartType4"
+    BH:
+      path: "/PartType5"
+
+# Field definitions for particles
+# For multi-column datasets (like Coordinates [N,3]), use the "column" key
+fields:
+  fluid: []
+  particle:
+    # Gas particle fields
+    - name: "Coordinates_0"
+      path: "/PartType0/Coordinates"
+      column: 0
+      units: "code_length"
+      ptype: "Gas"
+    - name: "Coordinates_1"
+      path: "/PartType0/Coordinates"
+      column: 1
+      units: "code_length"
+      ptype: "Gas"
+    - name: "Coordinates_2"
+      path: "/PartType0/Coordinates"
+      column: 2
+      units: "code_length"
+      ptype: "Gas"
+    - name: "Velocities_0"
+      path: "/PartType0/Velocities"
+      column: 0
+      units: "code_velocity"
+      ptype: "Gas"
+    - name: "Velocities_1"
+      path: "/PartType0/Velocities"
+      column: 1
+      units: "code_velocity"
+      ptype: "Gas"
+    - name: "Velocities_2"
+      path: "/PartType0/Velocities"
+      column: 2
+      units: "code_velocity"
+      ptype: "Gas"
+    - name: "Masses"
+      path: "/PartType0/Masses"
+      units: "code_mass"
+      ptype: "Gas"
+    - name: "InternalEnergy"
+      path: "/PartType0/InternalEnergy"
+      units: "code_velocity**2"
+      ptype: "Gas"
+    - name: "SmoothingLength"
+      path: "/PartType0/SmoothingLength"
+      units: "code_length"
+      ptype: "Gas"
+
+    # DM particle fields
+    - name: "Coordinates_0"
+      path: "/PartType1/Coordinates"
+      column: 0
+      units: "code_length"
+      ptype: "Halo"
+    - name: "Coordinates_1"
+      path: "/PartType1/Coordinates"
+      column: 1
+      units: "code_length"
+      ptype: "Halo"
+    - name: "Coordinates_2"
+      path: "/PartType1/Coordinates"
+      column: 2
+      units: "code_length"
+      ptype: "Halo"
+    - name: "Masses"
+      path: "/PartType1/Masses"
+      units: "code_mass"
+      ptype: "Halo"
+
+metadata:
+  header_path: "/Header"
